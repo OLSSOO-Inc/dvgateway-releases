@@ -440,15 +440,15 @@ const llm = new AnthropicAdapter({
   // ── 대화 설정 ─────────────────────────────────────────────
   systemPrompt: '당신은 친절한 AI 상담원입니다. 짧게 답변하세요.',
   maxTokens:    512,   // 응답 최대 토큰 (짧을수록 빠름)
-  // temperature: 0.7,  // claude-sonnet-4-6 등 옛 세대만 — Haiku 5.5·Sonnet 5.x·Opus 4.7+ 는 받지 않는다(어댑터가 빼고 보낸다)
+  // temperature: Claude 모델에는 보내지 않는다(SDK 1.9.21+ — API 판 2026-10-21 은 모든 Claude 모델이 거절). baseUrl 뒤 호환 서버의 다른 모델에만 쓰인다
 
   // ── 고급 설정 (선택) ─────────────────────────────────────
-  // topP: 0.9,                           // 핵 샘플링 (temperature와 동시 사용 불가)
+  // topP: 0.9,                           // 핵 샘플링 — temperature 와 같은 규칙(Claude 모델에는 안 보냄)
   // stopSequences: ['###', '[END]'],      // 이 문자열이 등장하면 생성 중단
 });
 ```
 
-> ⚠️ `claude-haiku-5-5` 같은 새 모델은 **`dvgateway-adapters` / `dvgateway` 1.9.12 이상**에서 쓰세요. 1.9.11 까지의 어댑터는 `temperature` 0.7 을 항상 보내는데, Haiku 5.5·Sonnet 5.x·Opus 4.7 이상은 기본값이 아닌 `temperature` 를 400 으로 거절해 **모든 호출이 실패**합니다. 1.9.12 부터는 그 모델들에 `temperature`·`topP` 를 보내지 않습니다.
+> ⚠️ **SDK 1.9.21 부터** 어댑터는 Anthropic SDK 새 판(API 판 `2026-10-21`)을 써서 **모든 Claude 모델에 `temperature`·`topP` 를 보내지 않습니다**(그 API 판은 기본값이어도 400 으로 거절). 직접 넣은 값은 경고 한 번과 함께 빠지고, 모델은 기본 샘플링으로 답합니다. `baseUrl` 을 지정하면 키는 종전처럼 `X-Api-Key` 로만 나갑니다. TS 어댑터는 Node.js 22 이상이 필요합니다. (1.9.11 까지는 `temperature` 0.7 을 항상 보내 Haiku 5.5·Sonnet 5.x·Opus 4.7+ 호출이 모두 실패했고, 1.9.12~1.9.20 은 옛 세대에만 보냈습니다.)
 
 **모델 선택 가이드:**
 

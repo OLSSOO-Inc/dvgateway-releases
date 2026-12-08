@@ -4,7 +4,7 @@
 
 | 항목 | 최소 요구사항 |
 |------|-------------|
-| Node.js (TypeScript SDK) | 20 LTS 이상 |
+| Node.js (TypeScript SDK) | 20 LTS 이상 (어댑터 `dvgateway-adapters` 는 22 이상 — SDK 1.9.21+) |
 | Python (Python SDK) | 3.10 이상 |
 | 네트워크 | 게이트웨이 API 주소(HTTP/WebSocket)에 접속 가능 |
 

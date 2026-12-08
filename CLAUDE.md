@@ -1701,8 +1701,7 @@ const llm = new AnthropicAdapter({
   model: 'claude-sonnet-4-6',              // claude-opus-4-6, claude-sonnet-4-6, claude-haiku-5-5
   systemPrompt: '친절한 AI 상담원입니다.',    // 시스템 프롬프트
   maxTokens: 1024,                          // 최대 출력 토큰
-  temperature: 0.7,                         // 창의성 (0~1)
-  topP: undefined,                          // nucleus sampling
+  // temperature / topP: Claude 모델에는 보내지 않는다(SDK 1.9.21+ — 아래 ⚠️)
   stopSequences: [],                        // 종료 시퀀스
 });
 ```
@@ -1715,11 +1714,10 @@ llm = AnthropicAdapter(
     model="claude-sonnet-4-6",
     system_prompt="친절한 AI 상담원입니다.",
     max_tokens=1024,
-    temperature=0.7,
 )
 ```
 
-**⚠️ sampling 값(`temperature`·`topP`) — SDK 1.9.12+**: Claude Haiku 5.5·Sonnet 5.x·Opus 4.7 이상·Fable 은 기본값이 아닌 `temperature`/`top_p` 를 **400 으로 거절**한다. 1.9.11 까지의 어댑터는 `temperature` 0.7 을 **항상** 보내서 그 모델들로는 **모든 호출이 실패**했다. 1.9.12 부터 어댑터가 모델 ID 로 판정해(`acceptsSamplingParams` / `accepts_sampling_params`) 그 모델들에는 두 값을 **보내지 않고**, 직접 넣은 값이 있으면 모델마다 한 번 경고를 남긴다. 판정은 **알려진 옛 세대(3.x·4.0/4.1·4.5·4.6)만 허용**하고 그 밖의 `claude-*` 는 보내지 않는다(새 모델이 나와도 400 이 나지 않는 쪽). `claude-` 로 시작하지 않는 모델 ID(`baseUrl` 뒤의 호환 서버)는 종전 그대로 보낸다. 옛 세대에서도 `temperature` 와 `top_p` 는 함께 보내면 오류라, `topP` 만 넣으면 기본 `temperature` 는 빼고 보낸다. Haiku 5.5 는 생각(thinking)이 기본으로 켜지고 그 토큰도 `maxTokens` 에 포함된다(어댑터는 text 만 내보낸다).
+**⚠️ sampling 값(`temperature`·`topP`) — SDK 1.9.21+**: 어댑터는 Anthropic SDK 의 새 판(TS `@anthropic-ai/sdk` 1.x · Python `anthropic` 2.x)을 쓰고, 그 판은 API 판 `2026-10-21` 을 보낸다. 그 API 판에서는 **모든 Claude 모델**이 `temperature`·`top_p` 를 400 으로 거절한다(기본값이어도). 그래서 `claude-*` 모델에는 두 값을 **보내지 않고**, 직접 넣은 값이 있으면 모델마다 한 번 경고를 남긴다 — 모델은 자기 기본 샘플링으로 답한다(`acceptsSamplingParams` / `accepts_sampling_params` 가 `claude-*` 에 false). `claude-` 로 시작하지 않는 모델 ID(`baseUrl` 뒤의 호환 서버)는 종전 그대로 보내고, `topP` 만 넣으면 기본 `temperature` 는 빼고 보낸다. 1.9.12~1.9.20 은 옛 세대(Claude 3.x·4.0/4.1·4.5·4.6)에 `temperature` 0.7 을 보냈다. **`baseUrl` 을 지정하면** 키를 종전처럼 `X-Api-Key` 로만 보낸다(새 SDK 기본은 `Authorization: Bearer` — 프록시 호환). TS 어댑터는 **Node.js 22 이상**이 필요하다(`openai` 7). Haiku 5.5 는 생각(thinking)이 기본으로 켜지고 그 토큰도 `maxTokens` 에 포함된다(어댑터는 text 만 내보낸다).
 
 #### OpenAILlmAdapter 옵션
 
