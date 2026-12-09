@@ -328,6 +328,8 @@ gw.onTtsComplete((ev) => {
 | `call:rejected` *(SDK 1.9.4+)* | 동시통화 한도로 통화 수용 거부 | `linkedId`, `reason`(`license_global`/`tenant_limit`), `currentActive`, `limit` |
 | `stt:result` *(SDK 1.9.4+)* | 게이트웨이 클라우드 STT 결과 | `linkedId`, `speaker`, `text`, `rawText`(보정 전 원문, 다를 때만), `isFinal` |
 | `sms:received` *(SDK 1.9.4+)* | 인입 SMS | `from`, `to`, `text`, `messageId` |
+| `optout:registered` · `optout:updated` · `optout:removed` *(SDK 1.9.23+ · 게이트웨이 v1.4.18.464+)* | 수신거부 목록이 바뀜(080 · 통화 중 거부 · 직접 넣기 · 가져오기 · 지우기) | `entry`(`number`, `reason`, `scope`, `line`, `seq` …, `lists` — 080 전용 목록 · SDK 1.9.24+ · 게이트웨이 v1.4.18.482+ · 비면 모든 광고), `removedAt` |
+| `optout:bulk` *(SDK 1.9.23+)* | 한 번에 20건 넘게 바뀜 | `registered`, `updated`, `removed`, `afterSeq` — 목록을 `after` 로 당겨 간다 |
 | `warm_transfer:bridged` *(SDK 1.9.4+)* | warm transfer 브릿지 성립 | `linkedId`, `holdStartMs`, `timestamp` |
 
 > ⚠️ `call:rejected` 를 받으려면 SDK 1.9.4 이상을 쓰세요.

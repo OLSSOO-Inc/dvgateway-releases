@@ -169,13 +169,6 @@ await client.push_to_extension(
 
 ---
 
-## 코드 없이 체험 — Web Playground
-
-브라우저 플레이그라운드의 **「11. 📲 앱 푸시·알림」** 템플릿에서 범용/통화요약/부재중 푸시를
-바로 보내볼 수 있습니다(푸시 미설정 시 안내). → [16. Web Playground 빠른 시작](16-web-playground-quickstart.md)
-
----
-
 ## 수신 측(앱)은 어떻게 처리하나
 
 게이트웨이는 **발신 측**입니다. 수신 처리는 모바일 앱이 합니다. 앱은 FCM `data.type == "dvg_event"` + `data.subtype`으로

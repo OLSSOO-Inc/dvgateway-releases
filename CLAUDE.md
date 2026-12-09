@@ -36,6 +36,8 @@
 | `1.9.11` | ✅ 신규 | **`createSpeechSegmentInjector`** / `SpeechSegmentInjector` — S2S 어댑터의 오디오를 **말 한 마디 단위**로 `injectTts` 에 넣는다(게이트웨이가 주입마다 페이드인·아웃을 넣으므로 조각마다 주입하면 소리가 끊긴다). GPT-Live 실행 예제(TS `11-gpt-live-voice-agent.ts` · Python `10_gpt_live_voice_agent.py`) 추가. 기존 API 무변경 |
 | `1.9.14` | ✅ 신규 | **재시도가 같은 일을 두 번 하지 않게** — HTTP 전송층이 GET 이 아닌 요청마다 `Idempotency-Key` 를 **하나** 만들어 그 요청의 **모든 재시도에 같은 값**을 붙인다(TS·Python). 응답을 못 받은 재생(`playback`)·Redirect·큐 생성의 재시도를 게이트웨이가 다시 실행하지 않고 처음 결과(`idempotentReplay:true`)를 돌려준다 — **게이트웨이 1.4.17.208+**(그 전 게이트웨이와 이 헤더를 읽지 않는 엔드포인트는 무시한다). 직접 넣은 키가 우선 · 다음 호출은 새 키. ⚠️ 보냈는데 답을 못 받은 경우는 재시도에도 **504 `outcome_unknown`** 이 그대로 온다(«실행됐을 수 있다» — 같은 일을 다시 하려면 새 호출로) |
 | `1.9.16` | ✅ 신규 | `DirectoryEntry.kind` 에 `conference`(음성회의) · `feature_code`(지금은 에코테스트 하나 · `feature:"echo_test"`) — **게이트웨이 1.4.17.210+**. 모르는 kind 는 건너뛸 것 |
+| `1.9.23` | ✅ 신규 | **수신거부 목록 변경 이벤트** — `optout:registered` · `optout:updated` · `optout:removed`(`OptOutChangedEvent` · `entry` = 거부 목록 항목 그대로 · `seq` 포함 · `removedAt` 은 지울 때만) · `optout:bulk`(`OptOutBulkEvent` — 한 번에 20건 넘게 바뀌면 수와 `afterSeq` 만 · 목록을 `GET /api/v1/optout080/list?channel=all&after=` 로 당겨 간다) · 게이트웨이 v1.4.18.464+ · 구버전 SDK 는 이 이벤트를 버린다 |
+| `1.9.24` | ✅ 신규 | 수신거부 항목 `lists`(`OptOutEntry.lists` · Python `lists` 튜플) — **080 전용 목록**에 든 거부면 그 080 번호들 · 비면 회사 전체 광고를 막는다 · 그 080 광고만 거르려면 `GET /api/v1/optout080/list?channel=sms&line=<080>`(공용 거부 + 그 080 전용 목록) · 게이트웨이 v1.4.18.482+ · 구버전 SDK 는 칸을 버린다(동작 그대로) |
 
 ---
 
@@ -809,6 +811,8 @@ asyncio.run(main())
 | `stt:result` *(SDK 1.9.4+ · 게이트웨이 v1.4.6.24+)* | 게이트웨이 클라우드 STT 결과 (`POST /api/v1/stt/{linkedId}/start`) | `linkedId`, `speaker`, `text`(보정본), `rawText`(보정 전 원문 — 다를 때만, 게이트웨이 1.4.15.223+), `isFinal`, `sentiment`, `sentimentScore` |
 | `sms:received` *(SDK 1.9.4+ · 게이트웨이 v1.4.14.40+)* | 인입 SMS | `from`, `to[]`, `text`, `messageId`, `recordId`, `tenantId` (와이어 키는 `smsFrom`/`smsTo`/`smsText`/`smsMessageId`/`smsRecordId`) |
 | `warm_transfer:bridged` *(SDK 1.9.4+ · 게이트웨이 v1.4.14.26+)* | warm transfer 브릿지 성립 | `linkedId`, `holdStartMs`(보류 시작 unix ms), `ts`(브릿지 시각) — 녹취·전사 타임라인 정렬용 |
+| `optout:registered` · `optout:updated` · `optout:removed` *(SDK 1.9.23+ · 게이트웨이 v1.4.18.464+)* | 그 테넌트 수신거부 목록이 바뀜 — 080 전화 · 통화 중 거부 버튼 · 직접 넣기 · 가져오기 · 사유를 적고 지우기(목록 파일을 쓴 뒤에만) | `entry{number, reason(080·dtmf·declined·manual·import), scope(all·sms·call), via, line(080 번호), received, linkedId, campaignId, at, seq}`, `removedAt`(지울 때만), `tenantId` — 와이어 키 `optOut` · 놓쳤으면 마지막 `seq` 로 목록을 다시 당겨 간다 |
+| `optout:bulk` *(SDK 1.9.23+ · 게이트웨이 v1.4.18.464+)* | 한 번에 20건 넘게 바뀜(가져오기 등) | `registered`, `updated`, `removed`, `afterSeq` — `GET /api/v1/optout080/list?channel=all&after={afterSeq}` |
 | **`call:rejected`** *(⚠️ 실제 수신은 SDK 1.9.4+ · 게이트웨이 v1.4.4.0+)* | **통화 수용 거부 — 라이선스 전역 한도 또는 테넌트 동시통화 한도 도달** | **`linkedId`, `tenantId`, `reason` (`license_global`/`tenant_limit`), `currentActive` (거부 시점 활성 세션 수), `limit` (도달한 한도), `serverId`** |
 | `conf:join` | 회의 참여 | `linkedId`, `confId`, `caller` |
 | `conf:leave` | 회의 퇴장 | `linkedId`, `confId` |

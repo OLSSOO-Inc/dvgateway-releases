@@ -2,7 +2,7 @@
 
 > **Dynamic Voice Gateway (DVG)** — 전화·문자·채팅, 고객의 모든 목소리가 지나가는 관문
 
-> **최신 버전: 1.9.22** | 업데이트: 2026-12-08
+> **최신 버전: 1.9.24** | 업데이트: 2026-12-09
 
 **DVGateway SDK**는 AI 음성 서비스(STT·LLM·TTS)를 실시간 전화 통화에 연결하는 라이브러리입니다.
 **Node.js**와 **Python** 두 가지 언어를 지원하며, 개발자가 아니더라도 이 문서의 예제를 따라 하면 AI 음성 봇을 구축할 수 있습니다.
@@ -33,21 +33,14 @@
 
 ---
 
-## 🚀 처음이신가요? — 코드 없이 5분 체험
+## 🚀 처음이신가요? — 응대 앱은 DVG Apps 에서
 
-SaaS 테넌트 자격증명만 받았다면, 코드를 한 줄도 안 쓰고 브라우저에서
-통화 이벤트·TTS·DTMF·STT 를 클릭으로 체험할 수 있습니다.
+전화 · 웹 채팅 **응대 앱**을 만들려면 공개 저장소 **[OLSSOO-Inc/dvg-apps](https://github.com/OLSSOO-Inc/dvg-apps)** 에서 시작하십시오 —
+DVG 가 전화 · 음성인식 · 음성합성 · AI 고지 · 사람 연결을 맡고, 앱은 텍스트로만 대화를 이끕니다(어느 언어로나 · 다섯 언어 예제 · 적합성 시험 · 콘솔 샘플).
 
-**[Web Playground 빠른 시작 →](16-web-playground-quickstart.md)**
+이 가이드는 **SDK(TypeScript · Python)로 통화 오디오 · 이벤트를 직접 다루는** 개발사를 위한 것입니다.
 
-1. [GitHub Releases](https://github.com/OLSSOO-Inc/dvgateway-releases/releases/latest) 에서
-   `web-playground.zip` 다운로드 (또는 [`examples/web-playground/`](https://github.com/OLSSOO-Inc/dvgateway-releases/tree/main/examples/web-playground) 폴더를 복사).
-2. 압축 풀고 `python3 -m http.server 8000` 한 줄로 띄움.
-3. 브라우저에서 Host / Tenant ID / Password 입력 → 휴대폰으로 전화 →
-   클릭으로 TTS·DTMF·STT 체험.
-
-각 데모는 동등한 SDK 코드도 함께 보여주므로, 마음에 드는 흐름을 그대로
-프로젝트에 가져갈 수 있습니다.
+> ℹ️ 예전의 **Web Playground(코드 없이 5분 체험)** 는 게이트웨이 1.4.18.473 에 없앴습니다 — 데모 대부분이 DVG 기능(IVR 시나리오 · 080 수신거부 · 통화 요약 · 실시간 관제)으로 들어갔습니다 → [16](16-web-playground-quickstart.md)
 
 ---
 
@@ -70,7 +63,7 @@ SaaS 테넌트 자격증명만 받았다면, 코드를 한 줄도 안 쓰고 브
 | 13 | [음성 플로우 제어 API](13-voice-flow-controls.md) | DTMF 수집, STT 음소거, 오디오 파일 재생, 상담원 이관 |
 | 14 | [신규 테넌트 가이드 — 통화 이벤트 + 고정 음원 재생](14-tenant-fixed-audio-guide.md) | SaaS 테넌트 가입 후 5분 만에 callinfo 수신 + TTS 주입까지 |
 | 15 | [같은 테넌트 멀티 구독자 충돌 방지](15-multi-subscriber-tenant-isolation.md) | 봇 + 모니터 + 데모를 한 테넌트로 운영할 때의 책임 분리, preempt 감지 |
-| 16 | [Web Playground 빠른 시작 — 코드 없이 5분 체험](16-web-playground-quickstart.md) | 브라우저만으로 통화 이벤트·TTS·DTMF·STT 클릭 체험, 본인 TTS/STT 키 테스트 |
+| 16 | [Web Playground — DVG Apps 로 옮겼습니다](16-web-playground-quickstart.md) | 테스트 페이지는 없앴다(gw 1.4.18.473) · 응대 앱은 [dvg-apps](https://github.com/OLSSOO-Inc/dvg-apps) |
 | 17 | [최소 비용 IVR 봇 (`mode=lite`)](17-lite-mode-ivr.md) | 안내 멘트 + DTMF만 받는 통화에 STT/LLM/TTS 없이 재생(Playback)만 쓰는 표준 패턴. 비용·동시통화 효율 극대화 |
 | 18 | [앱 푸시 / 알림 (모바일 FCM)](18-app-push-notifications.md) | 연동된 모바일 앱 사용자에게 푸시 — 통화 종료 후 요약/녹취 링크, 부재중, 범용 `dvg_event`. `pushToExtension`/`notifyCallSummary`/`notifyMissedCall` |
 | 19 | [큐(대기열) 관리 + 에이전트 런타임](19-queues.md) | 콜센터 큐 조회·생성·수정·삭제 + 상담원 실시간 로그인/이석/복귀/로그아웃. `listQueues`/`createQueue`/`queueAgentLogin`/`queueAgentPause` |
@@ -136,7 +129,8 @@ python examples/python/01_basic_voice_bot.py
 
 ## 🔗 관련 링크
 
-- [GitHub Releases](https://github.com/OLSSOO-Inc/dvgateway-releases/releases) — Web Playground 등 배포물 다운로드
+- [GitHub Releases](https://github.com/OLSSOO-Inc/dvgateway-releases/releases) — 배포물 다운로드
+- [DVG Apps](https://github.com/OLSSOO-Inc/dvg-apps) — 응대 앱 개발 키트(계약 · 예제 · 적합성 시험)
 
 ---
 
