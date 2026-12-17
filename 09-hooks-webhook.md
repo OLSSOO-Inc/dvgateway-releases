@@ -86,7 +86,7 @@ await (
 |------|------|------|
 | `session` | CallSession | 현재 통화 세션 (linkedId, caller, did 등) |
 | `turnNumber` | number | 현재 대화 턴 번호 (1부터 시작) |
-| `pipelineConfig` | PipelineConfig | 대시보드에서 설정한 파이프라인 설정 (선택) |
+| `pipelineConfig` | PipelineConfig | 대시보드에서 설정한 파이프라인 설정 (선택) — 뜻이 있는 칸은 LLM 선택자 · 모델뿐(SDK 1.9.25 · 나머지 deprecated) |
 
 ### onAfterChat — LLM 응답 후 후처리
 
@@ -292,12 +292,11 @@ n8n 워크플로우:
 
 ### 대시보드에서 Webhook 설정
 
-대시보드 **Config → AI 파이프라인** 탭에서 Webhook URL, 타임아웃, 시크릿을 설정할 수 있습니다. 코드 변경 없이 운영 중에도 변경 가능합니다.
+> ⚠️ **게이트웨이 1.4.18.620 부터** 대시보드 «AI 설정 › 기본 모델»(종전 «AI 파이프라인») 에서 **새로 Webhook 을 고를 수 없습니다** — 회사 챗봇(n8n · Flowise · 사내 서버)은 «AI 앱» 의 **«챗봇 연결»** 앱으로 붙입니다(전화 · 채팅 공통 · 요청/응답 모양이 다르다 — 자동으로 옮기지 않는다).
+> 이미 Webhook 을 고른 서버는 그 칸(URL · 타임아웃 · 시크릿 · 연결 확인)이 그대로 보이고 `GET /api/v1/llm/resolve` 도 종전대로 `provider:"webhook"` 을 준다 — 다른 LLM 을 고르면 빠진다.
+> 같은 판에서 «시스템 프롬프트 · temperature · 최대 토큰 · 대화 기록 · 인사말 · S2S» 칸도 뺐다(게이트웨이 · SDK 누구도 읽지 않았다 — `PipelineConfig` 의 그 필드는 SDK 1.9.25 에서 deprecated). 코드에서 정한다.
 
-1. LLM 프로바이더: **Webhook** 선택
-2. Webhook URL 입력 + **연결 확인** 버튼으로 테스트
-3. Timeout, Fallback 설정
-4. **저장** → 즉시 적용 (재시작 불필요)
+이미 Webhook 을 쓰는 서버: 대시보드 **AI › AI 설정 › 기본 모델** 에서 URL · 타임아웃 · 시크릿을 고치고 **연결 확인** → **저장**(즉시 적용 · 재시작 불필요).
 
 > **참고:** 대시보드 설정은 SDK 코드 설정보다 우선순위가 낮습니다. SDK에서 명시적으로 WebhookAdapter를 생성하면 대시보드 설정은 무시됩니다.
 

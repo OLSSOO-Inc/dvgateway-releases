@@ -38,6 +38,7 @@
 | `1.9.16` | ✅ 신규 | `DirectoryEntry.kind` 에 `conference`(음성회의) · `feature_code`(지금은 에코테스트 하나 · `feature:"echo_test"`) — **게이트웨이 1.4.17.210+**. 모르는 kind 는 건너뛸 것 |
 | `1.9.23` | ✅ 신규 | **수신거부 목록 변경 이벤트** — `optout:registered` · `optout:updated` · `optout:removed`(`OptOutChangedEvent` · `entry` = 거부 목록 항목 그대로 · `seq` 포함 · `removedAt` 은 지울 때만) · `optout:bulk`(`OptOutBulkEvent` — 한 번에 20건 넘게 바뀌면 수와 `afterSeq` 만 · 목록을 `GET /api/v1/optout080/list?channel=all&after=` 로 당겨 간다) · 게이트웨이 v1.4.18.464+ · 구버전 SDK 는 이 이벤트를 버린다 |
 | `1.9.24` | ✅ 신규 | 수신거부 항목 `lists`(`OptOutEntry.lists` · Python `lists` 튜플) — **080 전용 목록**에 든 거부면 그 080 번호들 · 비면 회사 전체 광고를 막는다 · 그 080 광고만 거르려면 `GET /api/v1/optout080/list?channel=sms&line=<080>`(공용 거부 + 그 080 전용 목록) · 게이트웨이 v1.4.18.482+ · 구버전 SDK 는 칸을 버린다(동작 그대로) |
+| `1.9.25` | ⚠️ 정리 | `PipelineConfig`(대시보드 «AI 설정 › 기본 모델») 의 `systemPrompt` · `maxTokens` · `temperature` · `maxTurns` · `summarizeOnTrim` · `greetingText` · `greetingEnabled` · `comfortNoise`(Python `system_prompt` …)를 **deprecated** — 게이트웨이가 저장만 하고 아무도 읽지 않던 칸이라 **게이트웨이 1.4.18.620+** 는 받되 버리고 `GET /api/v1/config/pipeline` 에 싣지 않는다. 프롬프트 · temperature · 토큰은 LLM 어댑터 옵션, 대화 길이는 `HistoryOptions`, 인사는 `onNewCall` 에서 직접. 남은 칸 = LLM 선택자 · 모델 · 예비(+ 이미 쓰던 웹훅 주소 — 새 회사 챗봇은 «챗봇 연결» 앱). Python 은 그 칸을 넣으면 `DeprecationWarning` |
 
 ---
 
