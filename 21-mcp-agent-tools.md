@@ -109,6 +109,7 @@ curl -s https://gw.example.com/mcp -H "Authorization: Bearer $TOKEN" \
 | `list_inbound_routes` | "대표번호로 오는 전화 어디로 가?" | 테넌트는 자기 번호만 · 읽기 전용 |
 | `check_pbx_links` | "통화 엔진 연결 괜찮아?" | 관리자 · AMI · ARI 지금 붙어 봄 |
 | `get_encryption_status` | "우리 HTTPS·SIP 양자 내성 암호화 돼?" | 관리자 · `refresh` 로 SIP TLS 다시 점검 |
+| `get_pbx_overload` | "새 통화가 막혔는데 PBX 큐가 밀렸어?" | 관리자 · 읽기 전용 · 과부하 트리거 값 + 작업 큐 깊이(gw 1.4.18.659) |
 
 **권한은 REST 와 동일**합니다: 테넌트 토큰이면 자기 테넌트 데이터만, 관리자
 토큰이면 도구 인자에 `tenantId` 를 지정합니다. 모바일 앱 토큰은 MCP 를 쓸 수
