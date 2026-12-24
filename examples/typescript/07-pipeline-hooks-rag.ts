@@ -175,7 +175,7 @@ const stt = new DeepgramAdapter({
 
 const llm = new OpenAILlmAdapter({
   apiKey: process.env['OPENAI_API_KEY']!,
-  model: 'gpt-4o-mini',
+  model: 'gpt-6-luna',
   systemPrompt:
     '당신은 OLSSOO Inc.의 AI 고객 상담원입니다. ' +
     '제공된 [참고 문서]와 [고객 정보]를 활용하여 정확하게 답변하세요. ' +

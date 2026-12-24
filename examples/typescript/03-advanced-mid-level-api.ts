@@ -93,7 +93,7 @@ gw.onCallEvent(async (event) => {
       // LLM 호출
       const llm = new OpenAILlmAdapter({
         apiKey: process.env['OPENAI_API_KEY']!,
-        model: 'gpt-4o-mini', // 최저 지연
+        model: 'gpt-6-luna', // 최저 지연
       });
 
       let response = '';

@@ -102,7 +102,7 @@ async def main() -> None:
 
         llm = OpenAILlmAdapter(
             api_key=os.environ["OPENAI_API_KEY"],
-            model="gpt-4o-mini",
+            model="gpt-6-luna",
         )
 
         response = ""

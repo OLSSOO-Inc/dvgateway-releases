@@ -41,7 +41,7 @@ const stt = new DeepgramAdapter({
 
 const llm = new OpenAILlmAdapter({
   apiKey:       process.env['OPENAI_API_KEY']!,
-  model:        'gpt-4o-mini',
+  model:        'gpt-6-luna',
   systemPrompt: '당신은 친절한 AI 상담원입니다. 짧고 자연스럽게 답하세요.',
   maxTokens:    256,
 });

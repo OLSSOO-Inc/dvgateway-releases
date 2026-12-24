@@ -66,7 +66,7 @@ const stt = new DeepgramAdapter({
 // Fallback LLM — Webhook 장애 시 자동 전환
 const fallbackLlm = new OpenAILlmAdapter({
   apiKey: process.env['OPENAI_API_KEY']!,
-  model: 'gpt-4o-mini',  // 빠르고 경제적인 모델 (fallback용)
+  model: 'gpt-6-luna',  // 빠르고 경제적인 모델 (fallback용)
   systemPrompt: '간단히 답변해주세요. 시스템 장애로 상세 응답이 어렵습니다.',
   maxTokens: 128,
 });

@@ -25,7 +25,7 @@
 | 서비스 | 어댑터 클래스 | 추천 모델 | 특징 |
 |--------|------------|---------|------|
 | **Anthropic Claude** | `AnthropicAdapter` | `claude-haiku-5-5`(어댑터 1.9.12+ — [04 참고](04-adapter-reference.md#anthropic-claude-llm)) | 초저지연, 한국어 우수 |
-| **OpenAI GPT** | `OpenAILlmAdapter` | `gpt-4o-mini` | 저렴, 빠름 |
+| **OpenAI GPT** | `OpenAILlmAdapter` | `gpt-6-luna` | 저렴, 빠름 |
 | **로컬 LLM** (Ollama · vLLM · LM Studio 등) | `OpenAILlmAdapter` + `baseUrl` | `qwen3:8b` 등 | OpenAI 호환 API 로 연결 (SDK 1.9.2+) — [로컬 LLM](04-adapter-reference.md#로컬오프라인-llm--ollama--vllm--lm-studio) 참고 |
 
 ### 실시간 음성-음성 직통 (Realtime Speech-to-Speech)
@@ -85,7 +85,7 @@ Gemini LLM을 사용하려면 SDK에서 OpenAI 호환 어댑터로 연동하거�
 
 ```
 STT: Deepgram (nova-3)        — WebSocket 스트리밍
-LLM: OpenAI (gpt-4o-mini)     — 저렴하고 빠름 (기본)
+LLM: OpenAI (gpt-6-luna)     — 저렴하고 빠름 (기본)
      Anthropic (haiku-5-5)    — 한국어 우수 (백업)
 TTS: ElevenLabs (flash v2.5)  — 자연스러운 음성, 벤더 설명상 최저 지연
 ────────────────────────────
@@ -96,7 +96,7 @@ TTS: ElevenLabs (flash v2.5)  — 자연스러운 음성, 벤더 설명상 최�
 // SDK 예시 — OpenAI 기본, Anthropic 백업
 await gw.pipeline()
   .stt(new DeepgramAdapter({ model: 'nova-3', language: 'ko' }))
-  .llm(new OpenAILlmAdapter({ model: 'gpt-4o-mini' }))
+  .llm(new OpenAILlmAdapter({ model: 'gpt-6-luna' }))
   .fallback(new AnthropicAdapter({ model: 'claude-haiku-5-5' }))
   .tts(new ElevenLabsAdapter({ model: 'eleven_flash_v2_5' }))
   .start(callId);

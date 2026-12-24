@@ -50,7 +50,7 @@ const stt = new DeepgramAdapter({
 
 const llm = new OpenAILlmAdapter({
   apiKey:       process.env['OPENAI_API_KEY']!,
-  model:        'gpt-4o-mini',        // 음성 봇 최적 균형
+  model:        'gpt-6-luna',        // 음성 봇 최적 균형
   systemPrompt:
     '당신은 OLSSOO Inc.의 친절한 AI 고객 상담원입니다. ' +
     '답변은 TTS에 적합하게 짧고 자연스러운 구어체로 해주세요. ' +

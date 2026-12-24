@@ -72,7 +72,7 @@ async def main() -> None:
     # ── 3. LLM ───────────────────────────────────────────────────
     llm = OpenAILlmAdapter(
         api_key=os.environ["OPENAI_API_KEY"],
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         system_prompt="당신은 친절한 한국어 AI 안내원입니다. 짧고 명확하게 답변하세요.",
     )
 

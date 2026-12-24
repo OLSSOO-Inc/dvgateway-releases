@@ -285,7 +285,7 @@ const stt = new DeepgramAdapter({
 - [ ] **TTL 설정** — 캐시 만료 기간 설정 (음성 스타일 변경 시 갱신)
 - [ ] **audioFilter 설정** — 인바운드(`'in'`)만 STT로 전송 (아웃바운드 AI 음성은 불필요)
 - [ ] **endpointingMs 최적화** — 300~400ms로 설정하여 침묵 전송 최소화
-- [ ] **저비용 LLM 선택** — 단순 안내: `claude-haiku` / `gpt-4o-mini`
+- [ ] **저비용 LLM 선택** — 단순 안내: `claude-haiku` / `gpt-6-luna`
 - [ ] **캐시 통계 모니터링** — `tts.getStats()`로 히트율 확인 (목표: >80%)
 - [ ] **로컬 STT 검토** — GPU 서버가 있다면 Faster-Whisper로 STT 비용 $0 달성
 

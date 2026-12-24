@@ -130,7 +130,7 @@ await gw.pipeline()
     // .fallback(new WhisperFallbackAdapter(process.env['OPENAI_API_KEY']!))  // Deepgram 장애 시
   .llm(new OpenAILlmAdapter({
     apiKey: process.env['OPENAI_API_KEY']!,
-    model: 'gpt-4o-mini',
+    model: 'gpt-6-luna',
     systemPrompt: '친절한 AI 상담원입니다. 짧게 답변하세요.',
   }))
     // .fallback(new AnthropicAdapter({ apiKey: process.env['ANTHROPIC_API_KEY']! }))  // GPT 장애 시

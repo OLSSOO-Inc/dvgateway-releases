@@ -103,7 +103,7 @@ async def main():
 
     llm = OpenAILlmAdapter(
         api_key=os.environ["OPENAI_API_KEY"],
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         system_prompt="당신은 친절한 한국어 음성 안내원입니다. 짧고 명확하게 답변하세요.",
     )
 
@@ -373,7 +373,7 @@ const stt = new DeepgramAdapter({
 
 const llm = new OpenAILlmAdapter({
   apiKey:       process.env.OPENAI_API_KEY!,
-  model:        'gpt-4o-mini',                // 기본 LLM
+  model:        'gpt-6-luna',                // 기본 LLM
   systemPrompt: '당신은 친절한 한국어 음성 안내원입니다. 짧고 명확하게 답변하세요.',
 });
 

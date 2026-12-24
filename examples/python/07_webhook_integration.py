@@ -47,7 +47,7 @@ async def main() -> None:
     # Fallback: Webhook 장애 시 OpenAI GPT로 자동 전환
     fallback_llm = OpenAILlmAdapter(
         api_key=os.environ["OPENAI_API_KEY"],
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         system_prompt="간단히 답변해주세요. 시스템 장애로 상세 응답이 어렵습니다.",
         max_tokens=128,
     )

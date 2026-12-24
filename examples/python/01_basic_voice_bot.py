@@ -68,7 +68,7 @@ async def main() -> None:
 
     llm = OpenAILlmAdapter(
         api_key=os.environ["OPENAI_API_KEY"],
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         system_prompt=(
             "당신은 OLSSOO Inc.의 친절한 AI 고객 상담원입니다. "
             "답변은 TTS에 적합하게 짧고 자연스러운 구어체로 해주세요. "

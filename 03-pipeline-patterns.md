@@ -35,7 +35,7 @@ await gw.pipeline()
   // LLM 어댑터 설정 (OpenAI 기본, Anthropic 백업)
   .llm(new OpenAILlmAdapter({
     apiKey:       process.env.OPENAI_API_KEY!,
-    model:        'gpt-4o-mini',
+    model:        'gpt-6-luna',
     systemPrompt: `당신은 OLSSOO Inc.의 고객 상담 AI입니다.
 - 짧고 명확하게 답변하세요 (2–3문장).
 - 항상 한국어로 응답하세요.

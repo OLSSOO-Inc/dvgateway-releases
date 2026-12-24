@@ -119,7 +119,7 @@ async def main() -> None:
 
     llm = OpenAILlmAdapter(
         api_key=os.environ["OPENAI_API_KEY"],
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         system_prompt=(
             "당신은 OLSSOO 치과의 영업시간 외 예약 접수원입니다. "
             "지금은 영업시간이 아니므로: 예약 희망 날짜/시간과 성함만 정중히 확인하세요. "

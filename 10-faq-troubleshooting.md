@@ -15,7 +15,7 @@ A: Comfort Noise 기능을 쓰세요. 이 기능은 게이트웨이 운영사(�
 A: [15. STT·TTS API 비용 절감](#15-stttts-api-비용-절감--캐시-및-최적화-전략) 섹션을 참고하세요. 주요 전략:
 - TTS 캐시: `CachedTtsAdapter`로 반복 안내 멘트 비용 $0 달성
 - STT 최적화: VAD 필터 + `endpointingMs` 조정으로 20~40% 절감
-- 저비용 프로바이더: Deepgram Nova-3 ($0.0043/분) + claude-haiku/gpt-4o-mini + OpenAI tts-1
+- 저비용 프로바이더: Deepgram Nova-3 ($0.0043/분) + claude-haiku/gpt-6-luna + OpenAI tts-1
 
 **Q: 녹음/전사 데이터를 저장하고 싶습니다.**
 A: `onTranscript` 콜백에서 DB에 저장하면 됩니다. 단, 개인정보보호법 준수를 위해 동의 없이 저장하지 마세요.
@@ -137,7 +137,7 @@ curl -X POST http://localhost:8080/api/v1/auth/token \
 - [ ] ElevenLabs: `model: 'eleven_flash_v2_5'`, `optimizeStreamingLatency: 4`
 - [ ] Deepgram: `endpointingMs: 400` 이하로 설정
 - [ ] LLM: `maxTokens` 를 256–512로 줄이기
-- [ ] 가장 빠른 LLM 모델 사용: `claude-haiku-5-5` 또는 `gpt-4o-mini`
+- [ ] 가장 빠른 LLM 모델 사용: `claude-haiku-5-5` 또는 `gpt-6-luna`
 - [ ] 또는 OpenAI Realtime 어댑터로 전환 (단일 서비스, 최저 지연)
 
 ---
@@ -349,7 +349,7 @@ async function main() {
 
   const llm = new OpenAILlmAdapter({
     apiKey: process.env.OPENAI_API_KEY,
-    model: 'gpt-4o-mini',           // 기본 LLM
+    model: 'gpt-6-luna',           // 기본 LLM
     systemPrompt: '당신은 친절한 한국어 AI 안내원입니다. 짧고 명확하게 답변하세요.',
   });
 
@@ -478,7 +478,7 @@ async function main() {
 
   const llm = new OpenAILlmAdapter({
     apiKey: process.env.OPENAI_API_KEY,
-    model: 'gpt-4o-mini',
+    model: 'gpt-6-luna',
     systemPrompt: '당신은 친절한 한국어 AI 안내원입니다. 짧고 명확하게 답변하세요.',
   });
 
@@ -921,7 +921,7 @@ async function main() {
   // onNewCall에서 session.customValue2(주문번호)를 시스템 프롬프트에 주입합니다
   const llm = new OpenAILlmAdapter({
     apiKey: process.env.OPENAI_API_KEY,
-    model: 'gpt-4o-mini',
+    model: 'gpt-6-luna',
     systemPrompt: '당신은 주문 확인 전화를 하는 AI 상담원 토리입니다. 짧고 명확하게 답변하세요.',
   });
 
@@ -1358,7 +1358,7 @@ async def main():
 
     llm = OpenAILlmAdapter(
         api_key=os.environ["OPENAI_API_KEY"],
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         system_prompt="당신은 친절한 한국어 AI 안내원입니다. 짧고 명확하게 답변하세요.",
     )
 
@@ -1484,7 +1484,7 @@ async def main():
 
     llm = OpenAILlmAdapter(
         api_key=os.environ["OPENAI_API_KEY"],
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         system_prompt="당신은 친절한 한국어 AI 안내원입니다. 짧고 명확하게 답변하세요.",
     )
 

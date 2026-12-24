@@ -65,7 +65,7 @@ async def main() -> None:
 
     llm = OpenAILlmAdapter(
         api_key=os.environ["OPENAI_API_KEY"],
-        model="gpt-4o-mini",
+        model="gpt-6-luna",
         # system_prompt is overridden per call in on_new_call
         system_prompt="당신은 해피콜 AI 상담원 토리입니다.",
         max_tokens=200,
