@@ -2,7 +2,7 @@
 
 > **Dynamic Voice Gateway (DVG)** — 전화·문자·채팅, 고객의 모든 목소리가 지나가는 관문
 
-> **최신 버전: 1.9.26** | 업데이트: 2026-12-24
+> **최신 버전: 1.9.26** | 업데이트: 2026-12-25
 
 **DVGateway SDK**는 AI 음성 서비스(STT·LLM·TTS)를 실시간 전화 통화에 연결하는 라이브러리입니다.
 **Node.js**와 **Python** 두 가지 언어를 지원하며, 개발자가 아니더라도 이 문서의 예제를 따라 하면 AI 음성 봇을 구축할 수 있습니다.
@@ -17,10 +17,9 @@
 |------|----------|--------|
 | **① SDK (TypeScript / Python)** | 개발자 — AI 음성 봇 구축 | `dvgateway-sdk`, `dvgateway-python`. 이 가이드의 대부분 |
 | **② REST API 직접 호출** | SDK 없이 통합하려는 팀 | 모든 `/api/v1/...` 엔드포인트(TTS 주입·CDR·클릭투콜·팩스·프레즌스 등) 직접 호출 |
-| **③ 게이트웨이 내장 연동** | 코드 없이 대시보드 설정만 | **네이버웍스(WORKS) 봇·WOFF 미니앱**, YouTube Live, 모바일 푸시 |
+| **③ 게이트웨이 내장 연동** | 코드 없이 대시보드 설정만 | YouTube Live, 모바일 푸시 |
 
 ③은 SDK·코드가 필요 없습니다 — 대시보드에서 값만 입력하면 동작합니다.
-네이버웍스 연동은 **[20. 네이버웍스 연동](20-naverworks-integration.md)** 참조.
 
 ---
 
@@ -67,7 +66,6 @@ DVG 가 전화 · 음성인식 · 음성합성 · AI 고지 · 사람 연결을 
 | 17 | [최소 비용 IVR 봇 (`mode=lite`)](17-lite-mode-ivr.md) | 안내 멘트 + DTMF만 받는 통화에 STT/LLM/TTS 없이 재생(Playback)만 쓰는 표준 패턴. 비용·동시통화 효율 극대화 |
 | 18 | [앱 푸시 / 알림 (모바일 FCM)](18-app-push-notifications.md) | 연동된 모바일 앱 사용자에게 푸시 — 통화 종료 후 요약/녹취 링크, 부재중, 범용 `dvg_event`. `pushToExtension`/`notifyCallSummary`/`notifyMissedCall` |
 | 19 | [큐(대기열) 관리 + 에이전트 런타임](19-queues.md) | 콜센터 큐 조회·생성·수정·삭제 + 상담원 실시간 로그인/이석/복귀/로그아웃. `listQueues`/`createQueue`/`queueAgentLogin`/`queueAgentPause` |
-| 20 | [네이버웍스(NAVER WORKS) 연동](20-naverworks-integration.md) | **SDK 아님 · 게이트웨이 내장.** ① 봇 알림(통화·팩스 → WORKS 메시지) ② WOFF 미니앱(WORKS 안 클릭투콜·팩스·이력·프레즌스). 대시보드 "네이버웍스" 탭 / `…/config/lineworks`·`…/config/woff` |
 | 21 | [MCP 연동 — AI 에이전트 전화 도구](21-mcp-agent-tools.md) | **SDK 아님 · 게이트웨이 내장.** Claude Desktop/Code·n8n 같은 AI 에이전트가 전화 시스템을 도구로 조작("부재중 요약해서 문자 회신"). 도구 8종(통화이력·AI요약·SMS·클릭투콜·프레즌스·착신전환·DND·세션), 운영사가 켜야 사용 가능, 로컬 LLM 구성 포함 |
 | 21 | [SMS 발송·수신 (SIP MESSAGE)](21-sms.md) | 문자 발신(동보 최대 10)·수신·이력·테넌트 라우팅 설정. 내선→실번호 자동 변환, 실패 시 관리자 문의 안내. `sendSMS`/`listSMS`/`getSMS`/`deleteSMS`/`setSMSConfig`. **발송 API 레퍼런스**(요청 필드 전체·멱등 키·오류 코드 표)와 ⚠️ `delivered` ≠ 배달 확인 포함 |
 | 22 | [SMS 알림 게이트웨이 활용](22-sms-alert-gateway.md) | **SDK 불필요 · 복붙 레시피.** 모니터링(Zabbix)·cron·n8n·사내 시스템에서 DVG SMS API 로 알림 문자 발송 — 건당 과금 없는 사내 문자 게이트웨이. 공용 발송 스크립트 포함 |
