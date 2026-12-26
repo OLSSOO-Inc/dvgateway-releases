@@ -302,3 +302,46 @@ n8n 워크플로우:
 
 ---
 
+## 통화 기록 웹훅 받기
+
+통화가 끝나면 게이트웨이가 통화 기록 한 건을 여러분의 서버로 보냅니다. 위의 Webhook 어댑터(LLM 호출)와는 다른 기능입니다.
+켜는 곳은 대시보드 **연동 › API · 개발자 연동 › 이벤트 내보내기 › 통화 기록 웹훅** 입니다(관리자). 실제 본문 모양은 같은 화면의 «이벤트 예시» 에서 볼 수 있습니다.
+
+### 보내는 방식
+
+| 항목 | 내용 |
+|---|---|
+| 요청 | `POST` · `Content-Type: application/json` · 통화마다 한 번 |
+| 제한 시간 | 10초 |
+| 성공 | 2xx. 3xx 는 따라가지 않고 실패로 봅니다 |
+| 실패하면 | 다시 보내지 않습니다. 빠진 기록은 `GET /api/v1/cdr` 로 읽습니다 |
+| 서명 | 비밀값을 넣었으면 `X-CDR-Signature` = 본문 원문의 HMAC-SHA256(16진수 소문자) |
+| 시험 보내기 | `X-DVG-Test: 1` 머리말이 붙습니다. 실제 기록으로 저장하지 마세요 |
+| 받을 주소 | 설치 전체에 하나입니다. 여러 회사가 쓰는 서버라면 `tenantId` 로 가르세요 |
+
+### 본문을 읽을 때 주의할 점
+
+- `linkedId` 가 통화 ID 입니다. 앱의 «CRM 연결» 주소에 넣는 `{linkedid}` 와 같은 값이라 두 정보를 이을 수 있습니다.
+- `callDirection` 이 수신(`inbound`) · 발신(`outbound`)입니다. 값이 없으면 모르는 것입니다. `direction` 은 음성 처리 방식이라 수신 · 발신 판단에 쓰지 마세요.
+- `direction` 이 `pbx` 면 게이트웨이가 음성을 처리하지 않은 일반 통화입니다(내선 · 링그룹 · 대기열 대부분). 이때 `did` 와 `agentNumber` 는 **오지 않습니다**. 걸린 번호는 `calledNum` 을 보세요.
+- `disposition` 은 `answered` · `noanswer` 입니다. 수신 통화는 자동 안내나 대기열이 먼저 받아도 `answered` 라서, 사람이 받았다는 뜻이 아닙니다.
+- 드물게 `amiReconcile` 이 올 수 있습니다. 끝난 신호를 놓친 통화를 정리한 기록이라 번호와 길이가 비어 있습니다.
+- `durationSec` 은 시작부터 끝까지입니다. `pbx` 통화는 벨이 울린 시간도 들어 있습니다.
+- 모르는 키와 값이 더 올 수 있습니다. 무시하도록 만드세요.
+
+### 서명 확인(Node.js)
+
+JSON 으로 풀기 **전의 원문**으로 계산해야 합니다.
+
+```js
+const crypto = require('crypto');
+
+// rawBody 는 JSON 으로 풀기 전의 원문(Buffer)
+function verify(rawBody, header, secret) {
+  const want = Buffer.from(crypto.createHmac('sha256', secret).update(rawBody).digest('hex'));
+  const got = Buffer.from(header || '');
+  return want.length === got.length && crypto.timingSafeEqual(want, got);
+}
+```
+
+이 서명에는 보낸 시각이 없습니다. 같은 요청이 다시 와도 통과하므로 `linkedId` 로 중복을 걸러 주세요.

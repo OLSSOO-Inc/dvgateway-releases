@@ -2,7 +2,7 @@
 
 > **Dynamic Voice Gateway (DVG)** — 전화·문자·채팅, 고객의 모든 목소리가 지나가는 관문
 
-> **최신 버전: 1.9.26** | 업데이트: 2026-12-25
+> **최신 버전: 1.9.26** | 업데이트: 2026-12-26
 
 **DVGateway SDK**는 AI 음성 서비스(STT·LLM·TTS)를 실시간 전화 통화에 연결하는 라이브러리입니다.
 **Node.js**와 **Python** 두 가지 언어를 지원하며, 개발자가 아니더라도 이 문서의 예제를 따라 하면 AI 음성 봇을 구축할 수 있습니다.
@@ -55,7 +55,7 @@ DVG 가 전화 · 음성인식 · 음성합성 · AI 고지 · 사람 연결을 
 | 06 | [모니터링 + 감정 분석](06-monitoring-sentiment.md) | 대시보드, Deepgram Sentiment, 화자별 감정 통계 |
 | 07 | [비용 절감](07-cost-optimization.md) | TTS 캐시, VAD 필터링, 프로바이더별 비용 비교 |
 | 08 | [Comfort Noise](08-comfort-noise.md) | AI 처리 중 무음 방지 (자동/수동, 커스텀 배경음) |
-| 09 | [파이프라인 훅 + Webhook](09-hooks-webhook.md) | RAG 컨텍스트 주입, DB 연동, n8n/Flowise Webhook 어댑터 |
+| 09 | [파이프라인 훅 + Webhook](09-hooks-webhook.md) | RAG 컨텍스트 주입, DB 연동, n8n/Flowise Webhook 어댑터, 통화 기록 웹훅 받기 |
 | 10 | [FAQ + 문제 해결](10-faq-troubleshooting.md) | 자주 묻는 질문, 트러블슈팅, 초보자 가이드 |
 | 11 | [PBX 관리 + 캠페인](11-pbx-management.md) | 착신전환, 발신자표시, 클릭투콜, 아웃바운드 캠페인, 이벤트 모니터링 |
 | 12 | [통화 음질 문제 분석 (TTS+STT)](12-tts-audio-troubleshooting.md) | TTS/STT 증상 분류, SDK 점검, 운영사 문의 기준 |
@@ -70,6 +70,7 @@ DVG 가 전화 · 음성인식 · 음성합성 · AI 고지 · 사람 연결을 
 | 21 | [SMS 발송·수신 (SIP MESSAGE)](21-sms.md) | 문자 발신(동보 최대 10)·수신·이력·테넌트 라우팅 설정. 내선→실번호 자동 변환, 실패 시 관리자 문의 안내. `sendSMS`/`listSMS`/`getSMS`/`deleteSMS`/`setSMSConfig`. **발송 API 레퍼런스**(요청 필드 전체·멱등 키·오류 코드 표)와 ⚠️ `delivered` ≠ 배달 확인 포함 |
 | 22 | [SMS 알림 게이트웨이 활용](22-sms-alert-gateway.md) | **SDK 불필요 · 복붙 레시피.** 모니터링(Zabbix)·cron·n8n·사내 시스템에서 DVG SMS API 로 알림 문자 발송 — 건당 과금 없는 사내 문자 게이트웨이. 공용 발송 스크립트 포함 |
 | 23 | [기기발신 휴대폰 번호 인증](23-mobile-number-verify.md) | **SDK 아님 · 게이트웨이 내장.** 앱 사용자가 **자기 폰에서 문자 한 통**을 보내면 서버가 그 **발신번호를 관측**해 휴대폰 번호를 확정 — 사용자는 번호를 타이핑하지 않고 서버는 사용자의 주장을 믿지 않는다. 착신전환 목적지 오입력 차단용. `…/mobile-verify/{start,status}` · 전제조건·개인정보(토큰 마스킹·30일 보존) 포함 |
+| 24 | [회사별 통화 웹훅](24-call-webhook.md) | **SDK 불필요.** 밖에서 온 전화가 울릴 때 · 받았을 때 · 끝났을 때 회사마다 정한 주소로 POST — CRM 화면 띄우기용. 보낸 시각이 든 서명 · `call.ended` 다시 보내기 |
 
 ---
 
