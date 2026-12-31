@@ -30,9 +30,9 @@ A: DVGateway 서버 자체는 온프레미스로 설치 가능합니다. 단, AI
 
 ## 20. 문제 해결
 
-> 💡 **게이트웨이 버전이 바뀐 뒤 생긴 문제라면** 버전별로 바뀐 동작을 운영사에 확인하세요(예: 게이트웨이 1.4.16.234 부터 오디오 스트림 연결에 토큰이 필수입니다).
+> 💡 **게이트웨이 버젼이 바뀐 뒤 생긴 문제라면** 버젼별로 바뀐 동작을 운영사에 확인하세요(예: 게이트웨이 1.4.16.234 부터 오디오 스트림 연결에 토큰이 필수입니다).
 >
-> 💡 **운영사에 문의할 때는** 다음을 함께 보내면 빨리 확인할 수 있습니다: 통화 `linkedId`, 문제가 생긴 시각(시간대 포함), 받은 HTTP 상태·오류 코드(`code`·`X-DVG-Auth-Code`), 사용한 SDK 버전, 호출한 API 경로.
+> 💡 **운영사에 문의할 때는** 다음을 함께 보내면 빨리 확인할 수 있습니다: 통화 `linkedId`, 문제가 생긴 시각(시간대 포함), 받은 HTTP 상태·오류 코드(`code`·`X-DVG-Auth-Code`), 사용한 SDK 버젼, 호출한 API 경로.
 
 ### 오디오 스트림 연결이 401 로 거절된다 (gw 1.4.16.234+)
 
@@ -158,10 +158,10 @@ Node.js는 JavaScript를 서버에서 실행하게 해주는 프로그램입니�
 **Windows:**
 
 1. 웹 브라우저에서 https://nodejs.org 접속
-2. **"LTS"** 버튼 클릭 (Long Term Support — 안정 버전)
+2. **"LTS"** 버튼 클릭 (Long Term Support — 안정 버젼)
 3. 다운로드된 `.msi` 파일을 실행하고 "Next" 계속 클릭
 4. 설치 완료 후 **Windows 키 → "cmd" 검색 → 명령 프롬프트** 실행
-5. 아래 명령어 입력 후 버전이 나오면 설치 성공:
+5. 아래 명령어 입력 후 버젼이 나오면 설치 성공:
 
 ```
 node --version
@@ -183,7 +183,7 @@ v22.14.0
 # Node.js 설치
 brew install node@22
 
-# 버전 확인
+# 버젼 확인
 node --version
 npm --version
 ```
@@ -195,7 +195,7 @@ npm --version
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# 버전 확인
+# 버젼 확인
 node --version
 npm --version
 ```
@@ -1140,7 +1140,7 @@ await gw.say(session.linkedId,
 ```
 
 ```python
-# ✅ Python 버전 — custom_value_1을 TTS 인사말에 삽입
+# ✅ Python 버젼 — custom_value_1을 TTS 인사말에 삽입
 name = session.custom_value_1 or "고객"
 await gw.say(
     session.linked_id,
@@ -1223,7 +1223,7 @@ pip 24.3.1
 # Homebrew로 설치
 brew install python@3.12
 
-# 버전 확인
+# 버젼 확인
 python3 --version
 pip3 --version
 ```
@@ -1234,7 +1234,7 @@ pip3 --version
 sudo apt update
 sudo apt install -y python3.12 python3.12-venv python3-pip
 
-# 버전 확인
+# 버젼 확인
 python3 --version
 pip3 --version
 ```
@@ -1244,7 +1244,7 @@ pip3 --version
 #### B-2. 가상환경 만들기
 
 가상환경은 프로젝트마다 독립된 Python 환경을 만들어줍니다.
-다른 프로젝트와 패키지 버전이 충돌하지 않도록 해줍니다.
+다른 프로젝트와 패키지 버젼이 충돌하지 않도록 해줍니다.
 
 ```bash
 # 프로젝트 폴더 만들기
@@ -1313,7 +1313,7 @@ DV_API_KEY=여기에_게이트웨이_API_키_붙여넣기
 `bot.py` 파일 만들기:
 
 ```python
-# bot.py — 가장 간단한 AI 음성 봇 (Python 버전)
+# bot.py — 가장 간단한 AI 음성 봇 (Python 버젼)
 import asyncio
 import os
 from dotenv import load_dotenv
@@ -1439,7 +1439,7 @@ python bot.py
 
 #### B-6½. 기능 확장 — 키워드 부스팅 · 감정 분석 · TTS 인사 재생 (Python)
 
-Node.js와 동일한 확장 기능을 Python으로 구현한 버전입니다.
+Node.js와 동일한 확장 기능을 Python으로 구현한 버젼입니다.
 
 > ⚠️ **도메인 키워드(Keywords)는 기본 적용이 아닙니다.**
 > SDK가 자동으로 키워드를 넣어주는 것이 아니라, 개발자가 `keywords` 옵션을 직접 설정해야 합니다.
@@ -1588,13 +1588,13 @@ python bot_enhanced.py
 
 #### B-6¾. 텍스트 입력 → TTS 재생 (터미널에서 직접 음성 송출 — Python)
 
-Node.js 버전(A-7¾)과 동일한 기능의 Python 버전입니다.
+Node.js 버젼(A-7¾)과 동일한 기능의 Python 버젼입니다.
 터미널에서 텍스트를 입력하면 활성 통화에 TTS로 재생합니다.
 
 `bot_tts_input.py` 파일을 만들어 보세요:
 
 ```python
-# bot_tts_input.py — 텍스트 입력 → TTS 재생 (Python 버전)
+# bot_tts_input.py — 텍스트 입력 → TTS 재생 (Python 버젼)
 import asyncio
 import os
 import sys
@@ -1738,7 +1738,7 @@ asyncio.run(main())
 python bot_tts_input.py
 ```
 
-**사용 방법은 Node.js 버전(A-7¾)과 동일합니다:**
+**사용 방법은 Node.js 버젼(A-7¾)과 동일합니다:**
 
 ```
 TTS> 안녕하세요, 잠시만 기다려 주세요.
@@ -1788,7 +1788,7 @@ journalctl -u voice-bot -f
 
 ---
 
-### C. 자주 겪는 문제와 해결책 (초보자 버전)
+### C. 자주 겪는 문제와 해결책 (초보자 버젼)
 
 #### "ECONNREFUSED" 오류가 나요
 

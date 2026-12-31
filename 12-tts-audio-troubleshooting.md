@@ -213,7 +213,7 @@ await stt.start_stream(linked_id, stream)
 | Comfort Noise | 운영사 설정 | 꺼져 있으면 thinking 시그널을 보내도 배경음이 나오지 않습니다 |
 | Comfort Noise 크기 | 미묘한 배경음 수준 | 너무 크게 들리면 운영사에 낮춰 달라고 요청하세요 |
 
-게이트웨이 버전은 `GET /api/v1/version` 으로 확인할 수 있습니다.
+게이트웨이 버젼은 `GET /api/v1/version` 으로 확인할 수 있습니다.
 
 ### 회의 STT 프로바이더 설정
 
@@ -231,7 +231,7 @@ await stt.start_stream(linked_id, stream)
 ### 빠른 진단 체크리스트 (개발자 쪽)
 
 ```bash
-# 1. 게이트웨이 버전 확인
+# 1. 게이트웨이 버젼 확인
 curl -s https://gw.example.com/api/v1/version | jq .version
 
 # 2. 회의 STT 상태 확인
@@ -251,7 +251,7 @@ curl -s https://gw.example.com/api/v1/comfort/status -H "Authorization: Bearer <
 
 **해결:**
 - TTS 오디오를 보내기 **전에** `thinking:stop` 을 보내세요 ([2.2](#22-thinking-시그널-타이밍) 참고).
-- 순서가 맞는데도 계속되면 운영사에 게이트웨이 버전 확인을 요청하세요(1.3.4 이상 필요).
+- 순서가 맞는데도 계속되면 운영사에 게이트웨이 버젼 확인을 요청하세요(1.3.4 이상 필요).
 
 ### 4.2 AI TTS 서비스 지연 (끊김)
 
@@ -445,8 +445,8 @@ curl -s https://gw.example.com/api/v1/comfort/status -H "Authorization: Bearer <
 2. 시각: (초 단위까지, 시간대 표기 — UTC 또는 KST)
 3. 증상 유형: (섹션 1 표 참조)
 4. 재현율: (매번 / 간헐적) 과 재현 방법
-5. SDK 버전: (package.json 또는 pip show dvgateway)
-6. 게이트웨이 버전: (GET /api/v1/version)
+5. SDK 버젼: (package.json 또는 pip show dvgateway)
+6. 게이트웨이 버젼: (GET /api/v1/version)
 7. AI 프로바이더: (TTS: ElevenLabs/OpenAI/Google/Gemini, STT: Deepgram/Google/OpenAI)
 8. Comfort Noise 사용 여부: (thinking 시그널 구현 여부)
 9. STT 모드: (SDK 자체 / 회의 mix / 회의 per-participant)
